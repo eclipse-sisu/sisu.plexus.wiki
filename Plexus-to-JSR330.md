@@ -13,14 +13,14 @@ For brevity of examples imports are omitted.  The following table defines the me
 | @Singleton	| javax.inject.Singleton	| Standard JSR-330 annotation to mark component as singleton |
 | @Typed	| javax.enterprise.inject.Typed	| JavaEE annotation to mark component type |
 | @Description	| org.sonatype.inject.Description	| Sisu-specific annotation to provide a description for a component |
-| @Parameters	| org.sonatype.inject.Parameters	| Sisu-specific annotation to mark Map<String,String> injection as container context parameters. |
+| @Parameters	| org.sonatype.inject.Parameters	| Sisu-specific annotation to mark `Map<String,String>` injection as container context parameters. |
 | @Inject	| javax.inject.Inject	| Standard JSR-330 annotation to mark field, parameter, method for injection |
 | @Nullable	| javax.annotation.Nullable	| Standard JSR-305 annotation to mark field, parameter, result value as potentially returning null value |
 
-> #### _javax.inject vs. com.google.inject_
-> There are com.google.inject flavors of @Inject, @Named and @Singleton which should NOT be used.
+> #### _`javax.inject` vs. `com.google.inject`_
+> There are `com.google.inject` flavors of @Inject, @Named and @Singleton which should NOT be used.
 >
-> Prefer the standard javax.inject versions.
+> Prefer the standard `javax.inject` versions.
 
 ## References
 http://www.jcp.org/en/jsr/detail?id=330
@@ -78,7 +78,7 @@ public class MyComponent
 > }
 > ```
 > 
-> The Default prefix on the component implementation class causes the binding to be translated to @Named("default"), so the conversion would look like:
+> The `Default` prefix on the component implementation class causes the binding to be translated to `@Named("default")`, so the conversion would look like:
 > 
 > ```java
 > package components;
@@ -115,7 +115,7 @@ public class MyComponent
 
 Notice this is the same as the example above, except with-out the @Singleton annotation.
 
-> #### _Only per-lookup and singleton instantiation strategies have reasonable mappings into Sisu. The keep-alive and poolable strategies are not supported._
+> Only per-lookup and singleton instantiation strategies have reasonable mappings into Sisu. The keep-alive and poolable strategies are not supported.
 > 
 > Additionally other Plexus-specific component configuration such as lifecycle-handlers, factories, composer, configurator, alias, version, profile, isolatedRealm are NOT supported.
 
@@ -201,7 +201,7 @@ public class MyComponent
 }
 ```
 
-> #### _This is not recommended, as it makes it difficult to UNIT test the code w/o a full container to provide injection, which in itself can be problematic for UNIT testing. We highly recommend this form of injection NOT BE USED._
+> This is not recommended, as it makes it difficult to UNIT test the code w/o a full container to provide injection, which in itself can be problematic for UNIT testing. We highly recommend this form of injection NOT BE USED.
 
 or method injection:
 
@@ -311,7 +311,7 @@ public class MyComponent
 ```
 
 # @Configuration
-Plexus configuration injection is handled by @Inject @Named("${expression}") injection.
+Plexus configuration injection is handled by `@Inject @Named("${expression}")` injection.
 
 ## Basics
 
@@ -434,7 +434,7 @@ public class MyComponent
 ```
 
 ## Startable
-Support for JSR250 lifecycle annotations is still being worked on (see bug 386446).   Until that feature is ready applications can use other techniques to handle start/stop behavior. The examples below show the solution used in Sonatype Nexus, which relies on a modified implementation of the Google-Guava EventBus to manage lifecycle events.
+Support for JSR250 lifecycle annotations is available when enabled for the Plexus wrapper ([Maven 3.5+](https://issues.apache.org/jira/browse/MNG-6084) enables JSR250 support). If JSR250 support is not enabled then applications can use other techniques to handle start/stop behavior. The examples below show the solution used in Sonatype Nexus, which relies on a modified implementation of the Google-Guava EventBus to manage lifecycle events.
 
 ```java
 @Component(role=Component.class, hint="my")
