@@ -12,8 +12,8 @@ For brevity of examples imports are omitted.  The following table defines the me
 | @Named	| javax.inject.Named	| Standard JSR-330 annotation to provide component name |
 | @Singleton	| javax.inject.Singleton	| Standard JSR-330 annotation to mark component as singleton |
 | @Typed	| javax.enterprise.inject.Typed	| JavaEE annotation to mark component type |
-| @Description	| org.sonatype.inject.Description	| Sisu-specific annotation to provide a description for a component |
-| @Parameters	| org.sonatype.inject.Parameters	| Sisu-specific annotation to mark `Map<String,String>` injection as container context parameters. |
+| @Description	| org.eclipse.sisu.Description	| Sisu-specific annotation to provide a description for a component |
+| @Parameters	| org.eclipse.sisu.Parameters	| Sisu-specific annotation to mark `Map<String,String>` injection as container context parameters. |
 | @Inject	| javax.inject.Inject	| Standard JSR-330 annotation to mark field, parameter, method for injection |
 | @Nullable	| javax.annotation.Nullable	| Standard JSR-305 annotation to mark field, parameter, result value as potentially returning null value |
 
